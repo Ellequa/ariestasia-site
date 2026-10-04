@@ -38,6 +38,30 @@ function makeAlt(file) {
 
   return `Ariestasia ${name}`;
 }
+
+function getAdornmentClasses(file, index) {
+  const filename = file.toLowerCase();
+
+  const isAurelia = filename === "deep-aurelia_necklace.jpg";
+  const isNymira = filename === "nymira-necklace-1.jpg";
+  const isSarale = filename === "sarale-necklace.jpg";
+
+  const isSpecial = isAurelia || isNymira || isSarale;
+
+  return [
+    "adornment",
+
+    !isSpecial && index % 7 === 0 && "adornment--wide",
+
+    !isSpecial && index % 7 === 3 && "adornment--tall",
+
+    isAurelia && "adornment--aurelia-necklace",
+
+    isNymira && "adornment--nymira-necklace",
+
+    isSarale && "adornment--sarale-necklace",
+  ];
+}
 ---
 
 <BaseLayout
@@ -71,15 +95,7 @@ function makeAlt(file) {
       images.length > 0 ? (
         <section class="adornments-gallery" aria-label="Ariestasia adornments">
           {images.map((file, index) => (
-            <figure
-              class:list={[
-                "adornment",
-                index % 7 === 0 && "adornment--wide",
-                index % 7 === 3 && "adornment--tall",
-                file === "deep-aurelia_necklace.jpg" &&
-                  "adornment--aurelia-necklace",
-              ]}
-            >
+            <figure class:list={getAdornmentClasses(file, index)}>
               <div class="image-frame">
                 <img
                   src={`/images/adornments/${file}`}
@@ -235,6 +251,14 @@ function makeAlt(file) {
     grid-column: span 4;
   }
 
+  .adornment--nymira-necklace {
+    grid-column: span 8;
+  }
+
+  .adornment--sarale-necklace {
+    grid-column: span 4;
+  }
+
   .image-frame {
     aspect-ratio: 4 / 5;
 
@@ -252,6 +276,14 @@ function makeAlt(file) {
   }
 
   .adornment--aurelia-necklace .image-frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .adornment--nymira-necklace .image-frame {
+    aspect-ratio: 5 / 4;
+  }
+
+  .adornment--sarale-necklace .image-frame {
     aspect-ratio: 4 / 5;
   }
 
@@ -326,7 +358,9 @@ function makeAlt(file) {
     .adornment,
     .adornment--wide,
     .adornment--tall,
-    .adornment--aurelia-necklace {
+    .adornment--aurelia-necklace,
+    .adornment--nymira-necklace,
+    .adornment--sarale-necklace {
       grid-column: auto;
     }
   }
@@ -361,14 +395,18 @@ function makeAlt(file) {
     .adornment,
     .adornment--wide,
     .adornment--tall,
-    .adornment--aurelia-necklace {
+    .adornment--aurelia-necklace,
+    .adornment--nymira-necklace,
+    .adornment--sarale-necklace {
       grid-column: 1;
     }
 
     .image-frame,
     .adornment--wide .image-frame,
     .adornment--tall .image-frame,
-    .adornment--aurelia-necklace .image-frame {
+    .adornment--aurelia-necklace .image-frame,
+    .adornment--nymira-necklace .image-frame,
+    .adornment--sarale-necklace .image-frame {
       aspect-ratio: auto;
     }
 

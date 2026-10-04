@@ -385,6 +385,54 @@ export const collections = {
           },
         ],
       },
+
+      {
+        name: "Nymira",
+        images: [
+          {
+            file: "nymira.jpg",
+            role: "hero",
+            position: "center center",
+            aspect: "4 / 5",
+          },
+          {
+            file: "nymira-right.jpg",
+            role: "side",
+            position: "center center",
+            aspect: "4 / 5",
+          },
+          {
+            file: "nymira-left.jpg",
+            role: "detail",
+            position: "center center",
+            aspect: "4 / 5",
+          },
+          {
+            file: "nymira-left-side.jpg",
+            role: "detail",
+            position: "center center",
+            aspect: "4 / 5",
+          },
+          {
+            file: "nymira-detail.jpg",
+            role: "detail",
+            position: "center center",
+            aspect: "5 / 4",
+          },
+          {
+            file: "nymira-necklace-1.jpg",
+            role: "detail",
+            position: "center center",
+            aspect: "5 / 4",
+          },
+          {
+            file: "nymira-necklace-2.jpg",
+            role: "detail",
+            position: "center center",
+            aspect: "4 / 5",
+          },
+        ],
+      },
     ],
   },
 
