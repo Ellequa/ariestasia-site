@@ -1,3 +1,5 @@
+import { azmaraNecklace } from "./adornments.js";
+
 export const collections = {
   "deep-sea": {
     slug: "deep-sea",
@@ -475,6 +477,26 @@ export const collections = {
         ],
       },
     ],
+  },
+  regalia: {
+    slug: "regalia",
+    name: "Regalia",
+    eyebrow: "The Worlds of Ariestasia",
+    description: "Regalia draws inspiration from mythical royalty and enchanted kingdoms, combining sculptural forms, antique gold and luminous, iridescent pastels.",
+    pieces: [{
+      slug: "azmara",
+      name: "Azmara",
+      description: "Azmara combines sweeping, sculptural fins and ornate spiral shell motifs with antique gold and iridescent lavender finishes. Cascading strands of pastel beads and luminous teardrops lend the crown a delicate, regal quality.",
+      companion: azmaraNecklace,
+      galleryLayout: "two-over-three",
+      images: [
+        { file: "azmara-45-right.jpg", role: "hero", alt: "Azmara crown and companion necklace, with gold and iridescent lavender fins and cascading pastel beads, viewed from the right" },
+        { file: "azmara-45-left.jpg", role: "side", alt: "Azmara crown in three-quarter view from the left, showing layered sculptural fins and a spiral shell motif" },
+        { file: "azmara-right.jpg", role: "detail", alt: "Right-side detail of Azmara's iridescent spiral shell and cascading bead strands with teardrops" },
+        { file: "azmara-left.jpg", role: "detail", alt: "Left-side profile of Azmara with gold-edged lavender fins, a spiral shell and pastel beadwork" },
+        { file: azmaraNecklace.file, role: "detail", alt: azmaraNecklace.alt },
+      ],
+    }],
   },
 };
 

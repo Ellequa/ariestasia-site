@@ -1,4 +1,6 @@
 ---
+import { companionAdornments } from "../data/adornments.js";
+import { collectionList } from "../data/collections.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { imageDimensions } from "../utils/imageDimensions";
 
@@ -21,11 +23,17 @@ if (fs.existsSync(adornmentsDirectory)) {
     .sort((a, b) => a.localeCompare(b));
 }
 
+// Keep the existing folder-driven order and reuse companion records without copying images.
+const entries = [
+  ...images.map((file) => ({ file, src: `/images/adornments/${file}`, alt: makeAlt(file) })),
+  ...companionAdornments,
+];
+
 const dimensions = Object.fromEntries(
   await Promise.all(
-    images.map(async (file) => [
-      file,
-      await imageDimensions(`/images/adornments/${file}`),
+    entries.map(async (entry) => [
+      entry.src,
+      await imageDimensions(entry.src),
     ])
   )
 );
@@ -92,20 +100,25 @@ function getAdornmentClasses(file, index) {
     </section>
 
     {
-      images.length > 0 ? (
+      entries.length > 0 ? (
         <section class="adornments-gallery" aria-label="Ariestasia adornments">
-          {images.map((file, index) => (
-            <figure class:list={getAdornmentClasses(file, index)}>
+          {entries.map((entry, index) => (
+            <figure id={entry.id} class:list={entry.id ? ["adornment"] : getAdornmentClasses(entry.file, index)}>
               <div class="image-frame">
                 <img
-                  src={`/images/adornments/${file}`}
-                  width={dimensions[file].width}
-                  height={dimensions[file].height}
-                  alt={makeAlt(file)}
+                  src={entry.src}
+                  width={dimensions[entry.src].width}
+                  height={dimensions[entry.src].height}
+                  alt={entry.alt}
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
                 />
               </div>
+              {entry.description && <figcaption>
+                <h2>{entry.name}</h2>
+                <p>{entry.description}</p>
+                <a class="text-link" href={entry.crownHref}>View {entry.crownName} in {collectionList.find((world) => world.slug === entry.collectionSlug)?.name}</a>
+              </figcaption>}
             </figure>
           ))}
         </section>
@@ -118,11 +131,7 @@ function getAdornmentClasses(file, index) {
 
     <footer class="page-footer">
       <a href="/">Home</a>
-      <a href="/worlds/deep-sea/">Deep Sea</a>
-      <a href="/worlds/pearl/">Pearl</a>
-      <a href="/worlds/reef/">Reef</a>
-      <a href="/worlds/garden/">Garden</a>
-      <a href="/worlds/ember/">Ember</a>
+      {collectionList.map((world) => <a href={`/worlds/${world.slug}/`}>{world.name}</a>)}
     </footer>
   </main>
 </BaseLayout>
@@ -237,6 +246,22 @@ function getAdornmentClasses(file, index) {
   .adornment {
     grid-column: span 4;
     margin: 0;
+  }
+
+  figcaption {
+    padding: 1.5rem 0 2rem;
+  }
+
+  figcaption h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+  }
+
+  figcaption p {
+    margin: 0;
+    color: #a99f94;
+    font-size: 1rem;
+    line-height: 1.8;
   }
 
   .adornment--wide {
@@ -366,6 +391,7 @@ function getAdornmentClasses(file, index) {
   }
 
   @media (max-width: 560px) {
+    figcaption { padding-inline: 1.2rem; }
     .adornments-hero {
       width: calc(100% - 2.4rem);
       padding: 3rem 0 5rem;

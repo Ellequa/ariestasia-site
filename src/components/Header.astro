@@ -1,3 +1,6 @@
+---
+import { collectionList } from "../data/collections.js";
+---
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Ariestasia home">
@@ -9,11 +12,7 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="#deep-sea">Deep Sea</a>
-      <a href="#pearl">Pearl</a>
-      <a href="#reef">Reef</a>
-      <a href="#garden">Garden</a>
-      <a href="#ember">Ember</a>
+      {collectionList.map((world) => <a href={`#${world.slug}`}>{world.name}</a>)}
     </nav>
   </div>
 </header>
@@ -129,12 +128,7 @@
       justify-content: center;
       gap: clamp(0.8rem, 4vw, 1.5rem);
 
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .site-nav::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
     }
 
     .site-nav a {

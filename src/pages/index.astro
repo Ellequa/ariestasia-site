@@ -11,6 +11,9 @@ import Adornments from "../components/Adornments.astro";
 import CommissionSection from "../components/CommissionSection.astro";
 import MakerSection from "../components/MakerSection.astro";
 import Footer from "../components/Footer.astro";
+import { collections } from "../data/collections.js";
+const regalia = collections.regalia;
+const azmaraImage = regalia.pieces[0].images[0];
 ---
 
 <BaseLayout>
@@ -57,6 +60,14 @@ import Footer from "../components/Footer.astro";
         href="/worlds/ember/"
         description="Crimson, copper and gold with a darker ceremonial edge."
         image="/images/worlds/ember.jpg"
+      />
+      <WorldSection
+        name={regalia.name}
+        href={`/worlds/${regalia.slug}/`}
+        description={regalia.description}
+        image={`/images/collections/${regalia.slug}/${azmaraImage.file}`}
+        alt={azmaraImage.alt}
+        side="right"
       />
     </div>
 
