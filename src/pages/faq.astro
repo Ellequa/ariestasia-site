@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { faqCategories } from '../data/faq.js';
+---
+
+<BaseLayout title="Frequently Asked Questions | Ariestasia" description="Windy answers your questions about handmade crowns and adornments, custom commissions, payment, international shipping and caring for your Ariestasia creation.">
+  <a class="skip-link" href="#questions">Skip to questions</a>
+  <main class="faq-page container">
+    <header class="faq-intro">
+      <a class="text-link home-link" href="/">Ariestasia / Home</a>
+      <p class="eyebrow">A little guidance</p>
+      <h1>Frequently asked<br />questions.</h1>
+      <p class="lead">From the first idea to caring for your finished piece, here are answers to the questions I’m most often asked about my work.</p>
+    </header>
+    <div class="faq-layout" id="questions">
+      <nav class="category-nav" aria-label="FAQ categories">
+        <p class="eyebrow">Explore the questions</p>
+        {faqCategories.map(category => <a href={`#${category.id}`}>{category.title}</a>)}
+        <a class="collection-link" href="/#worlds">Explore the collections</a>
+      </nav>
+      <div class="categories">
+        {faqCategories.map(category => <section class="category" id={category.id} aria-labelledby={`${category.id}-title`}>
+          <h2 id={`${category.id}-title`}>{category.title}</h2>
+          {category.questions.map(item => <details>
+            <summary>{item.question}</summary>
+            <div class="answer">
+              {item.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+              {item.link && <a class="text-link" href={item.link.href}>{item.link.label}</a>}
+            </div>
+          </details>)}
+        </section>)}
+      </div>
+    </div>
+    <section class="faq-contact" aria-labelledby="contact-title">
+      <p class="eyebrow">A conversation begins here</p>
+      <h2 id="contact-title">What are you imagining?</h2>
+      <p>Whether you’re preparing for a performance or imagining a piece of your own, I would love to hear from you. Share your ideas or ask me anything not answered here.</p>
+      <a class="text-link" href="/#commissions">Contact me / Commission enquiries</a>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .faq-page { max-width: 1340px; }
+  .faq-intro { padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem); }
+  .home-link { margin: 0 0 3.5rem; color: var(--text-muted); }
+  h1 { font-size: clamp(3.3rem, 7.8vw, 8rem); line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 2rem; }
+  .lead { max-width: 37rem; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.85; color: var(--text-muted); margin-bottom: 0; }
+  .faq-layout { display: grid; grid-template-columns: minmax(190px, 0.7fr) minmax(0, 2fr); gap: clamp(3rem, 7vw, 7rem); }
+  .category-nav { align-self: start; position: sticky; top: 2rem; }
+  .category-nav a { display: block; width: fit-content; padding-block: 0.7rem; font-size: 0.82rem; line-height: 1.7; color: var(--text-muted); }
+  .category-nav a:hover, .category-nav a:focus-visible { color: var(--text); }
+  .category-nav .collection-link { margin-top: 1.5rem; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-color: var(--accent); }
+  .category { scroll-margin-top: 2rem; margin-bottom: clamp(3.5rem, 6vw, 6rem); }
+  .category:last-child { margin-bottom: 0; }
+  h2 { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.1; margin-bottom: 1.75rem; }
+  details { border-bottom: 1px solid rgba(232, 225, 213, 0.14); }
+  summary { cursor: pointer; padding: 1.25rem 0.25rem; font-size: 1rem; line-height: 1.65; }
+  summary::marker { color: var(--accent); font-size: 0.7em; }
+  summary:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+  .answer { padding: 0 1.25rem 1.4rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.9; max-width: 66ch; }
+  .answer p { margin-bottom: 1rem; }
+  .answer p:last-child { margin-bottom: 0; }
+  .faq-contact { padding-block: var(--section-space); max-width: 40rem; margin-left: auto; }
+  .faq-contact h2 { font-size: clamp(2.8rem, 5vw, 4.5rem); }
+  .faq-contact p:not(.eyebrow) { color: var(--text-muted); line-height: 1.85; }
+  @media (max-width: 760px) {
+    .faq-layout { grid-template-columns: 1fr; gap: 3.5rem; }
+    .category-nav { position: static; display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
+    .category-nav .eyebrow { width: 100%; }
+    .category-nav .collection-link { margin-top: 0; }
+    .home-link { margin-bottom: 2.5rem; }
+    .faq-contact { margin-left: 0; }
+    .answer { padding-inline: 0.25rem; }
+  }
+</style>
