@@ -1,3 +1,12 @@
+---
+import { collections } from "../data/collections.js";
+import { imageDimensions } from "../utils/imageDimensions";
+
+const azmara = collections.regalia.pieces.find((piece) => piece.slug === "azmara");
+const primaryImage = azmara.images[0];
+const primarySrc = `/images/collections/regalia/${primaryImage.file}`;
+const primaryDimensions = await imageDimensions(primarySrc);
+---
 <section class="featured" aria-labelledby="featured-title">
   <div class="container">
     <div class="featured-heading">
@@ -6,27 +15,26 @@
     </div>
     <div class="grid">
       <figure class="piece piece-large">
-        <div class="piece-image">
+        <a class="piece-image" href={`/worlds/regalia/#${azmara.slug}`} aria-label="View Azmara in Regalia">
+          <img src={primarySrc} alt={primaryImage.alt}
+            width={primaryDimensions.width} height={primaryDimensions.height} loading="lazy" decoding="async" />
+        </a>
+        <figcaption class="piece-meta"><span>{collections.regalia.name}</span><span>One of one</span></figcaption>
+      </figure>
+      <figure class="piece piece-deep-sea">
+        <a class="piece-image" href="/worlds/deep-sea/" aria-label="View the Deep Sea collection">
           <img src="/images/worlds/deep-sea.jpg"
             alt="Deep blue crown with tall spiral shells, sculpted fins and hanging beads"
             width="1988" height="2485" loading="lazy" decoding="async" />
-        </div>
+        </a>
         <figcaption class="piece-meta"><span>Deep Sea</span><span>One of one</span></figcaption>
       </figure>
-      <figure class="piece piece-pearl">
-        <div class="piece-image">
-          <img src="/images/worlds/pearl.jpg"
-            alt="Ivory shell crown with pearls and iridescent crystal drops"
-            width="1500" height="1875" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="piece-meta"><span>Pearl</span><span>One of one</span></figcaption>
-      </figure>
       <figure class="piece piece-garden">
-        <div class="piece-image">
+        <a class="piece-image" href="/worlds/garden/" aria-label="View the Garden collection">
           <img src="/images/worlds/garden.jpg"
             alt="Pink floral crown with green leaves and cascading flower beads"
             width="1891" height="2363" loading="lazy" decoding="async" />
-        </div>
+        </a>
         <figcaption class="piece-meta"><span>Garden</span><span>One of one</span></figcaption>
       </figure>
     </div>
@@ -61,7 +69,7 @@
     object-fit: cover;
   }
   .piece-large img { object-position: 50% 0%; }
-  .piece-pearl img { object-position: 50% 0%; }
+  .piece-deep-sea img { object-position: 50% 0%; }
   .piece-garden img { object-position: 50% 8%; }
   .piece-meta {
     display: flex;
@@ -80,7 +88,7 @@
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
     .piece-large { grid-column: 1 / -1; grid-row: auto; }
     .piece-image { aspect-ratio: 1 / 1; }
-    .piece-large .piece-image { aspect-ratio: 1 / 1; }
+    .piece-large .piece-image { aspect-ratio: 4 / 5; }
     .piece-garden img { object-position: 50% 0%; }
   }
   @media (max-width: 480px) {
