@@ -105,7 +105,11 @@ const dimensions = Object.fromEntries(await Promise.all(pieces.flatMap(piece => 
                 {piece.companion && <a class="text-link" href={`/adornments/#${piece.companion.id}`}>View {piece.companion.name}</a>}
               </header>
 
-              <div class:list={["piece-gallery", piece.galleryLayout === "two-over-three" && "piece-gallery--two-over-three"]}>
+              <div class:list={[
+                "piece-gallery",
+                piece.galleryLayout === "two-over-three" && "piece-gallery--two-over-three",
+                piece.galleryLayout === "one-over-two" && "piece-gallery--one-over-two",
+              ]}>
                 {piece.images.map((image, imageIndex) => (
                   <figure
                     class:list={[
@@ -493,6 +497,18 @@ const dimensions = Object.fromEntries(await Promise.all(pieces.flatMap(piece => 
 
   /* Opt-in balanced rows; phones retain the existing natural-height single column. */
   @media (min-width: 561px) {
+    .piece-gallery--one-over-two {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .piece-gallery--one-over-two .piece-image {
+      grid-column: span 6;
+    }
+
+    .piece-gallery--one-over-two .piece-image:first-child {
+      grid-column: 1 / -1;
+    }
+
     .piece-gallery--two-over-three {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }

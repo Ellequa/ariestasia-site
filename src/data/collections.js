@@ -496,6 +496,16 @@ export const collections = {
         { file: "azmara-left.jpg", role: "detail", alt: "Left-side profile of Azmara with gold-edged lavender fins, a spiral shell and pastel beadwork" },
         { file: azmaraNecklace.file, role: "detail", alt: azmaraNecklace.alt },
       ],
+    }, {
+      slug: "zelara",
+      name: "Zelara",
+      description: "Zelara combines a sculptural, fan-shaped centrepiece with sweeping fins, antique gold detailing and iridescent lavender finishes. Delicate strands of pastel beadwork drape across the forehead, softening its ornate, regal silhouette.",
+      galleryLayout: "one-over-two",
+      images: [
+        { file: "zelara-front.jpg", role: "hero", aspect: "5 / 4", fit: "contain", alt: "Zelara crown viewed from the front, with a lavender fan-shaped centrepiece, gold-edged fins and draped pastel beadwork" },
+        { file: "zelara-left.jpg", role: "side", aspect: "5 / 4", fit: "contain", alt: "Left-side view of Zelara showing layered lavender fins, antique gold detailing and hanging iridescent beads" },
+        { file: "zelara-right.jpg", role: "detail", aspect: "5 / 4", fit: "contain", alt: "Right-side view of Zelara with sculptural fins, a central shell motif and two draped strands of pastel beads" },
+      ],
     }],
   },
 };
