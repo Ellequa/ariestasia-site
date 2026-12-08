@@ -1,75 +1,12 @@
 ---
-import { companionAdornments } from "../data/adornments.js";
+import { adornments as entries } from "../data/adornments.js";
 import { collectionList } from "../data/collections.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { imageDimensions } from "../utils/imageDimensions";
 
-import fs from "node:fs";
-import path from "node:path";
-
-const adornmentsDirectory = path.join(
-  process.cwd(),
-  "public",
-  "images",
-  "adornments"
-);
-
-let images = [];
-
-if (fs.existsSync(adornmentsDirectory)) {
-  images = fs
-    .readdirSync(adornmentsDirectory)
-    .filter((file) => /\.(jpg|jpeg|png|webp|avif)$/i.test(file))
-    .sort((a, b) => a.localeCompare(b));
-}
-
-// Keep the existing folder-driven order and reuse companion records without copying images.
-const entries = [
-  ...images.map((file) => ({ file, src: `/images/adornments/${file}`, alt: makeAlt(file) })),
-  ...companionAdornments,
-];
-
-const dimensions = Object.fromEntries(
-  await Promise.all(
-    entries.map(async (entry) => [
-      entry.src,
-      await imageDimensions(entry.src),
-    ])
-  )
-);
-
-function makeAlt(file) {
-  const name = file
-    .replace(/\.[^.]+$/, "")
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-
-  return `Ariestasia ${name}`;
-}
-
-function getAdornmentClasses(file, index) {
-  const filename = file.toLowerCase();
-
-  const isAurelia = filename === "deep-aurelia_necklace.jpg";
-  const isNymira = filename === "nymira-necklace-1.jpg";
-  const isSarale = filename === "sarale-necklace.jpg";
-
-  const isSpecial = isAurelia || isNymira || isSarale;
-
-  return [
-    "adornment",
-
-    !isSpecial && index % 7 === 0 && "adornment--wide",
-
-    !isSpecial && index % 7 === 3 && "adornment--tall",
-
-    isAurelia && "adornment--aurelia-necklace",
-
-    isNymira && "adornment--nymira-necklace",
-
-    isSarale && "adornment--sarale-necklace",
-  ];
-}
+const dimensions = Object.fromEntries(await Promise.all(
+  entries.flatMap((entry) => entry.images).map(async (image) => [image.src, await imageDimensions(image.src)])
+));
 ---
 
 <BaseLayout
@@ -103,7 +40,7 @@ function getAdornmentClasses(file, index) {
       entries.length > 0 ? (
         <section class="adornments-gallery" aria-label="Ariestasia adornments">
           {entries.map((entry, index) => (
-            <figure id={entry.id} class:list={entry.id ? ["adornment"] : getAdornmentClasses(entry.file, index)}>
+            <figure id={entry.id} class="adornment">
               <div class="image-frame">
                 <img
                   src={entry.src}
@@ -117,8 +54,17 @@ function getAdornmentClasses(file, index) {
               {entry.description && <figcaption>
                 <h2>{entry.name}</h2>
                 <p>{entry.description}</p>
-                <a class="text-link" href={entry.crownHref}>View {entry.crownName} in {collectionList.find((world) => world.slug === entry.collectionSlug)?.name}</a>
+                {entry.crownHref && <a class="text-link" href={entry.crownHref}>View {entry.crownName} in {collectionList.find((world) => world.slug === entry.collectionSlug)?.name}</a>}
               </figcaption>}
+              {entry.images.length > 1 && <details class="additional-views">
+                <summary>View another angle<span class="sr-only"> of {entry.name}</span></summary>
+                <div class="additional-gallery">
+                  {entry.images.slice(1).map((image) => <img
+                    src={image.src} alt={image.alt}
+                    width={dimensions[image.src].width} height={dimensions[image.src].height}
+                    loading="lazy" decoding="async" />)}
+                </div>
+              </details>}
             </figure>
           ))}
         </section>
@@ -237,14 +183,13 @@ function getAdornmentClasses(file, index) {
     margin: 0 auto;
 
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(1rem, 1.8vw, 1.8rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(3rem, 5vw, 5rem) clamp(1rem, 1.8vw, 1.8rem);
 
     padding-bottom: clamp(8rem, 14vw, 14rem);
   }
 
   .adornment {
-    grid-column: span 4;
     margin: 0;
   }
 
@@ -264,52 +209,12 @@ function getAdornmentClasses(file, index) {
     line-height: 1.8;
   }
 
-  .adornment--wide {
-    grid-column: span 8;
-  }
-
-  .adornment--tall {
-    grid-column: span 4;
-  }
-
-  .adornment--aurelia-necklace {
-    grid-column: span 4;
-  }
-
-  .adornment--nymira-necklace {
-    grid-column: span 8;
-  }
-
-  .adornment--sarale-necklace {
-    grid-column: span 4;
-  }
-
   .image-frame {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
 
     overflow: hidden;
 
     background: #0b0b0a;
-  }
-
-  .adornment--wide .image-frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .adornment--tall .image-frame {
-    aspect-ratio: 3 / 4;
-  }
-
-  .adornment--aurelia-necklace .image-frame {
-    aspect-ratio: 4 / 5;
-  }
-
-  .adornment--nymira-necklace .image-frame {
-    aspect-ratio: 5 / 4;
-  }
-
-  .adornment--sarale-necklace .image-frame {
-    aspect-ratio: 4 / 5;
   }
 
   .image-frame img {
@@ -318,14 +223,37 @@ function getAdornmentClasses(file, index) {
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
 
-    transition: transform 650ms ease;
   }
 
-  .adornment:hover img {
-    transform: scale(1.012);
+  .additional-views summary {
+    width: fit-content;
+    color: #c8b79f;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 0.75rem 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .additional-views summary:hover { color: #eee8df; }
+  .additional-views summary:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 5px;
+  }
+  .additional-gallery { margin-top: 1rem; }
+  .additional-gallery img { width: 100%; height: auto; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .empty-gallery {
@@ -377,21 +305,14 @@ function getAdornmentClasses(file, index) {
     .adornments-gallery {
       width: min(100% - 2rem, 1500px);
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 3rem 1.25rem;
     }
 
-    .adornment,
-    .adornment--wide,
-    .adornment--tall,
-    .adornment--aurelia-necklace,
-    .adornment--nymira-necklace,
-    .adornment--sarale-necklace {
-      grid-column: auto;
-    }
   }
 
   @media (max-width: 560px) {
     figcaption { padding-inline: 1.2rem; }
+    .additional-views summary { margin-inline: 1.2rem; }
     .adornments-hero {
       width: calc(100% - 2.4rem);
       padding: 3rem 0 5rem;
@@ -415,26 +336,10 @@ function getAdornmentClasses(file, index) {
     .adornments-gallery {
       width: 100%;
       grid-template-columns: 1fr;
-      gap: 0.5rem;
+      gap: 3rem;
     }
 
-    .adornment,
-    .adornment--wide,
-    .adornment--tall,
-    .adornment--aurelia-necklace,
-    .adornment--nymira-necklace,
-    .adornment--sarale-necklace {
-      grid-column: 1;
-    }
-
-    .image-frame,
-    .adornment--wide .image-frame,
-    .adornment--tall .image-frame,
-    .adornment--aurelia-necklace .image-frame,
-    .adornment--nymira-necklace .image-frame,
-    .adornment--sarale-necklace .image-frame {
-      aspect-ratio: auto;
-    }
+    .image-frame { aspect-ratio: auto; }
 
     .image-frame img {
       height: auto;
@@ -453,13 +358,4 @@ function getAdornmentClasses(file, index) {
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .image-frame img {
-      transition: none;
-    }
-
-    .adornment:hover img {
-      transform: none;
-    }
-  }
 </style>

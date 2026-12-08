@@ -1,3 +1,7 @@
+---
+import { adornments } from "../data/adornments.js";
+const featuredAdornment = adornments.find((entry) => entry.id === "viridessa-necklace");
+---
 <section class="adornments" aria-labelledby="adornments-title">
   <div class="container adornments-grid">
     <div class="adornments-copy">
@@ -30,8 +34,8 @@
       aria-label="View Ariestasia adornments"
     >
       <img width="1441" height="1441"
-        src="/images/adornments/viridessa-necklace.jpg"
-        alt="Ariestasia sculptural necklace with shell, beadwork and ornamental detailing"
+        src={featuredAdornment.src}
+        alt={featuredAdornment.alt}
         decoding="async"
         loading="lazy"
       />

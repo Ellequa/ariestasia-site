@@ -1,4 +1,4 @@
-import { azmaraNecklace } from "./adornments.js";
+import { azmaraNecklace, companionAdornments } from "./adornments.js";
 
 export const collections = {
   "deep-sea": {
@@ -509,5 +509,14 @@ export const collections = {
     }],
   },
 };
+
+// Resolve companions from the shared necklace records, including collection identity
+// so the two Aurelia crowns cannot be confused.
+for (const adornment of companionAdornments) {
+  const piece = collections[adornment.collectionSlug]?.pieces.find((piece) => piece.name === adornment.crownName);
+  if (!piece) throw new Error(`Missing companion crown for ${adornment.name}`);
+  piece.slug ??= adornment.crownSlug;
+  piece.companion = adornment;
+}
 
 export const collectionList = Object.values(collections);
